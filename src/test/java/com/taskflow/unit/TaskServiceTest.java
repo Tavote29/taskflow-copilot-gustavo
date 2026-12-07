@@ -152,6 +152,33 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tareaConAsignacionYFecha(1L, TaskStatus.TODO, null, LocalDate.now().plusDays(10)),
+                    tareaConAsignacionYFecha(2L, TaskStatus.IN_PROGRESS, 5L, LocalDate.now().plusDays(1)),
+                    tareaConAsignacionYFecha(3L, TaskStatus.DONE, null, null),
+                    tareaConAsignacionYFecha(4L, TaskStatus.IN_PROGRESS, null, LocalDate.now().plusDays(2))));
+
+            List<Long> ids = service.sinResponsable().stream().map(Task::getId).toList();
+
+            assertEquals(List.of(4L, 1L, 3L), ids);
+        }
+
+        @Test
+        void sinResponsable_sinTareasSinResponsable_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tarea(1L, "Primera asignada", 5L),
+                    tarea(2L, "Segunda asignada", 6L)));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -180,6 +207,15 @@ class TaskServiceTest {
         try {
             return new Task(id, "Tarea " + id, "desc", status, Priority.MED,
                     PROYECTO, 1L, dueDate);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
+    }
+
+    private Task tareaConAsignacionYFecha(Long id, TaskStatus status, Long assigneeId, LocalDate dueDate) {
+        try {
+            return new Task(id, "Tarea " + id, "desc", status, Priority.MED,
+                    PROYECTO, assigneeId, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
