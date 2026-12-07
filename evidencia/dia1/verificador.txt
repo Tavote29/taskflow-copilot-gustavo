@@ -1,0 +1,82 @@
+Verificando docs\ARQUITECTURA.md contra C:\Users\gusta\taskflow-copilot-gustavo
+
+[OK]         línea 7    ruta      src/main/java/com/taskflow/  ->  src\main\java\com\taskflow
+[OK]         línea 9    clase     TaskController  ->  src\main\java\com\taskflow\controller\TaskController.java
+[OK]         línea 10   clase     TaskRequest  ->  src\main\java\com\taskflow\dto\TaskRequest.java
+[OK]         línea 10   clase     TaskResponse  ->  src\main\java\com\taskflow\dto\TaskResponse.java
+[OK]         línea 11   clase     TaskService  ->  src\main\java\com\taskflow\service\TaskService.java
+[OK]         línea 11   clase     ProjectService  ->  src\main\java\com\taskflow\service\ProjectService.java
+[OK]         línea 12   clase     Task  ->  src\main\java\com\taskflow\model\Task.java
+[OK]         línea 12   clase     Project  ->  src\main\java\com\taskflow\model\Project.java
+[OK]         línea 12   clase     User  ->  src\main\java\com\taskflow\model\User.java
+[OK]         línea 13   clase     TaskMapper  ->  src\main\java\com\taskflow\mapper\TaskMapper.java
+[OK]         línea 14   clase     TaskRepository  ->  src\main\java\com\taskflow\repository\TaskRepository.java
+[OK]         línea 14   clase     ProjectRepository  ->  src\main\java\com\taskflow\repository\ProjectRepository.java
+[OK]         línea 14   clase     UserRepository  ->  src\main\java\com\taskflow\repository\UserRepository.java
+[OK]         línea 16   clase     GlobalExceptionHandler  ->  src\main\java\com\taskflow\advice\GlobalExceptionHandler.java
+[OK]         línea 19   ruta      src/main/java/com/taskflow/TaskflowApiApplication.java  ->  src\main\java\com\taskflow\TaskflowApiApplication.java
+[OK]         línea 19   ruta      src/main/resources/static/  ->  src\main\resources\static
+[OK]         línea 21   endpoint  POST /projects/{projectId}/tasks  ->  POST en src\main\java\com\taskflow\controller\TaskController.java
+[OK]         línea 25   miembro   TaskController.createTask  ->  src\main\java\com\taskflow\controller\TaskController.java
+[OK]         línea 25   ruta      src/main/java/com/taskflow/controller/TaskController.java  ->  src\main\java\com\taskflow\controller\TaskController.java
+[OK]         línea 25   nombre    projectId  ->  aparece en 12 archivo(s), p. ej. src\main\java\com\taskflow\controller\TaskController.java
+[OK]         línea 25   anotación @Valid  ->  se usa en 3 archivo(s), p. ej. src\main\java\com\taskflow\controller\AuthController.java
+[OK]         línea 25   ruta      src/main/java/com/taskflow/advice/GlobalExceptionHandler.java  ->  src\main\java\com\taskflow\advice\GlobalExceptionHandler.java
+[OK]         línea 27   miembro   ProjectService.buscarPorId  ->  src\main\java\com\taskflow\service\ProjectService.java
+[OK]         línea 27   ruta      src/main/java/com/taskflow/service/ProjectService.java  ->  src\main\java\com\taskflow\service\ProjectService.java
+[EXTERNA]    línea 27   clase     Optional  ->  Optional no es archivo del proyecto; el código la usa en 6 archivo(s), p. ej. src\main\java\com\taskflow\repository\UserRepository.java
+[OK]         línea 27   clase     ProjectNotFoundException  ->  src\main\java\com\taskflow\exception\ProjectNotFoundException.java
+[OK]         línea 29   miembro   TaskService.crear  ->  src\main\java\com\taskflow\service\TaskService.java
+[OK]         línea 29   ruta      src/main/java/com/taskflow/service/TaskService.java  ->  src\main\java\com\taskflow\service\TaskService.java
+[OK]         línea 29   miembro   TaskMapper.aEntidadNueva  ->  src\main\java\com\taskflow\mapper\TaskMapper.java
+[OK]         línea 31   ruta      src/main/java/com/taskflow/mapper/TaskMapper.java  ->  src\main\java\com\taskflow\mapper\TaskMapper.java
+[OK]         línea 31   miembro   Task.crear  ->  src\main\java\com\taskflow\model\Task.java
+[OK]         línea 33   ruta      src/main/java/com/taskflow/model/Task.java  ->  src\main\java\com\taskflow\model\Task.java
+[OK]         línea 33   ruta      src/main/java/com/taskflow/dto/TaskRequest.java  ->  src\main\java\com\taskflow\dto\TaskRequest.java
+[REVISA]     línea 35   miembro   TaskRepository.save  ->  no está escrito en src\main\java\com\taskflow\repository\TaskRepository.java, que hereda (extends JpaRepository<Task, Long>); el nombre aparece en src\main\java\com\taskflow\config\DataSeeder.java
+[OK]         línea 35   ruta      src/main/java/com/taskflow/repository/TaskRepository.java  ->  src\main\java\com\taskflow\repository\TaskRepository.java
+[EXTERNA]    línea 35   miembro   GenerationType.IDENTITY  ->  GenerationType no es archivo del proyecto; el código la usa en 3 archivo(s), p. ej. src\main\java\com\taskflow\model\Project.java
+[OK]         línea 37   miembro   TaskMapper.aResponse  ->  src\main\java\com\taskflow\mapper\TaskMapper.java
+[OK]         línea 43   nombre    dueDate  ->  aparece en 5 archivo(s), p. ej. src\main\java\com\taskflow\dto\TaskRequest.java
+[OK]         línea 45   miembro   Task.setStatus  ->  src\main\java\com\taskflow\model\Task.java
+[OK]         línea 45   nombre    assigneeId  ->  aparece en 9 archivo(s), p. ej. src\main\java\com\taskflow\dto\TaskRequest.java
+[OK]         línea 46   miembro   Task.estaVencida  ->  src\main\java\com\taskflow\model\Task.java
+[OK]         línea 48   clase     TaskValidationException  ->  src\main\java\com\taskflow\exception\TaskValidationException.java
+[OK]         línea 48   clase     TaskStateException  ->  src\main\java\com\taskflow\exception\TaskStateException.java
+[OK]         línea 52   ruta      src/main/java/com/taskflow/config/SecurityConfig.java  ->  src\main\java\com\taskflow\config\SecurityConfig.java
+[OK]         línea 55   endpoint  /info  ->  GET en src\main\java\com\taskflow\controller\InfoController.java
+[OK]         línea 57   anotación @EnableMethodSecurity  ->  se usa en 1 archivo(s), p. ej. src\main\java\com\taskflow\config\SecurityConfig.java
+[OK]         línea 57   anotación @PreAuthorize  ->  se usa en 1 archivo(s), p. ej. src\main\java\com\taskflow\controller\ProjectController.java
+[EXTERNA]    línea 58   clase     BCryptPasswordEncoder  ->  BCryptPasswordEncoder no es archivo del proyecto; el código la usa en 1 archivo(s), p. ej. src\main\java\com\taskflow\config\SecurityConfig.java
+[OK]         línea 61   clase     JwtAuthenticationFilter  ->  src\main\java\com\taskflow\security\JwtAuthenticationFilter.java
+[OK]         línea 61   ruta      src/main/java/com/taskflow/security/JwtAuthenticationFilter.java  ->  src\main\java\com\taskflow\security\JwtAuthenticationFilter.java
+[OK]         línea 61   clase     JwtService  ->  src\main\java\com\taskflow\security\JwtService.java
+[OK]         línea 61   ruta      src/main/java/com/taskflow/security/JwtService.java  ->  src\main\java\com\taskflow\security\JwtService.java
+[EXTERNA]    línea 61   clase     UserDetailsService  ->  UserDetailsService no es archivo del proyecto; el código la usa en 2 archivo(s), p. ej. src\main\java\com\taskflow\security\JwtAuthenticationFilter.java
+[REVISA]     línea 61   clase     SecurityContext  ->  SecurityContext no se usa en el código; solo sale en comentarios o textos, p. ej. src\main\java\com\taskflow\security\JwtAuthenticationFilter.java
+[EXTERNA]    línea 63   clase     AuthenticationManager  ->  AuthenticationManager no es archivo del proyecto; el código la usa en 2 archivo(s), p. ej. src\main\java\com\taskflow\config\SecurityConfig.java
+[OK]         línea 63   clase     SecurityConfig  ->  src\main\java\com\taskflow\config\SecurityConfig.java
+[OK]         línea 67   ruta      src/test/java/com/taskflow/  ->  src\test\java\com\taskflow
+[OK]         línea 69   ruta      src/test/java/com/taskflow/unit/  ->  src\test\java\com\taskflow\unit
+[OK]         línea 69   clase     TaskValidationTest  ->  src\test\java\com\taskflow\unit\TaskValidationTest.java
+[OK]         línea 69   ruta      src/test/java/com/taskflow/unit/TaskValidationTest.java  ->  src\test\java\com\taskflow\unit\TaskValidationTest.java
+[OK]         línea 70   ruta      src/test/java/com/taskflow/slice/  ->  src\test\java\com\taskflow\slice
+[OK]         línea 70   anotación @WebMvcTest  ->  se usa en 2 archivo(s), p. ej. src\test\java\com\taskflow\slice\ProjectControllerTest.java
+[OK]         línea 70   clase     TaskControllerTest  ->  src\test\java\com\taskflow\slice\TaskControllerTest.java
+[OK]         línea 70   ruta      src/test/java/com/taskflow/slice/TaskControllerTest.java  ->  src\test\java\com\taskflow\slice\TaskControllerTest.java
+[EXTERNA]    línea 70   clase     MockMvc  ->  MockMvc no es archivo del proyecto; el código la usa en 6 archivo(s), p. ej. src\test\java\com\taskflow\integration\AuthControllerTest.java
+[OK]         línea 71   clase     TaskRepositoryTest  ->  src\test\java\com\taskflow\slice\TaskRepositoryTest.java
+[OK]         línea 71   ruta      src/test/java/com/taskflow/slice/TaskRepositoryTest.java  ->  src\test\java\com\taskflow\slice\TaskRepositoryTest.java
+[OK]         línea 71   anotación @DataJpaTest  ->  se usa en 2 archivo(s), p. ej. src\test\java\com\taskflow\integration\TaskRepositoryPostgresIT.java
+[OK]         línea 72   ruta      src/test/java/com/taskflow/integration/  ->  src\test\java\com\taskflow\integration
+[OK]         línea 72   clase     SecurityRulesTest  ->  src\test\java\com\taskflow\integration\SecurityRulesTest.java
+[OK]         línea 72   clase     FlujoCompletoE2ETest  ->  src\test\java\com\taskflow\integration\FlujoCompletoE2ETest.java
+[OK]         línea 72   clase     AuthControllerTest  ->  src\test\java\com\taskflow\integration\AuthControllerTest.java
+[OK]         línea 72   clase     InfoControllerTest  ->  src\test\java\com\taskflow\integration\InfoControllerTest.java
+[OK]         línea 72   clase     TaskflowApiApplicationTests  ->  src\test\java\com\taskflow\integration\TaskflowApiApplicationTests.java
+[OK]         línea 72   ruta      TaskRepositoryPostgresIT.java  ->  src\test\java\com\taskflow\integration\TaskRepositoryPostgresIT.java
+
+Sin verificar (21): el script no sabe comprobarlos; léelos tú:
+  `*IT.java` (l. 72), `/auth/**` (l. 55), `201 Created` (l. 37), `advice` (l. 16), `Authorization: Bearer <token>` (l. 61), `config` (l. 17), `controller` (l. 9), `DONE` (l. 45), `dto` (l. 10), `exception` (l. 15), `id` (l. 31), `Location: /tasks/{id}` (l. 37), `mapper` (l. 13), `model` (l. 12), `priority` (l. 25), `repository` (l. 14), `security` (l. 17), `service` (l. 11), `tasks` (l. 35), `title` (l. 25), `TODO` (l. 31)
+
+Resumen: 67 OK · 2 REVISA · 6 EXTERNA · 0 NO EXISTE · 21 sin verificar
