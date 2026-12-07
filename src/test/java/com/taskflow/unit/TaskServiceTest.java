@@ -17,6 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -131,6 +133,52 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("vencidas")
+    class Vencidas {
+
+        @Test
+        void vencidas_devuelveSoloVencidasOrdenadasPorFecha() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tareaConFecha(1L, TaskStatus.IN_PROGRESS, LocalDate.now().minusDays(1)),
+                    tareaConFecha(2L, TaskStatus.DONE, LocalDate.now().minusDays(4)),
+                    tareaConFecha(3L, TaskStatus.TODO, LocalDate.now().minusDays(3)),
+                    tareaConFecha(4L, TaskStatus.TODO, null),
+                    tareaConFecha(5L, TaskStatus.TODO, LocalDate.now().plusDays(1))));
+
+            List<Long> ids = service.vencidas().stream().map(Task::getId).toList();
+
+            assertEquals(List.of(3L, 1L), ids);
+        }
+    }
+
+    @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tareaConAsignacionYFecha(1L, TaskStatus.TODO, null, LocalDate.now().plusDays(10)),
+                    tareaConAsignacionYFecha(2L, TaskStatus.IN_PROGRESS, 5L, LocalDate.now().plusDays(1)),
+                    tareaConAsignacionYFecha(3L, TaskStatus.DONE, null, null),
+                    tareaConAsignacionYFecha(4L, TaskStatus.IN_PROGRESS, null, LocalDate.now().plusDays(2))));
+
+            List<Long> ids = service.sinResponsable().stream().map(Task::getId).toList();
+
+            assertEquals(List.of(4L, 1L, 3L), ids);
+        }
+
+        @Test
+        void sinResponsable_sinTareasSinResponsable_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tarea(1L, "Primera asignada", 5L),
+                    tarea(2L, "Segunda asignada", 6L)));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -152,6 +200,24 @@ class TaskServiceTest {
             assertThrows(TaskNotFoundException.class, () -> service.eliminar(999L));
             // never() + anyLong(): NO se borró nada. (Regla "todos matchers o ninguno": aquí anyLong()).
             verify(repository, never()).deleteById(anyLong());
+        }
+    }
+
+    private Task tareaConFecha(Long id, TaskStatus status, LocalDate dueDate) {
+        try {
+            return new Task(id, "Tarea " + id, "desc", status, Priority.MED,
+                    PROYECTO, 1L, dueDate);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
+    }
+
+    private Task tareaConAsignacionYFecha(Long id, TaskStatus status, Long assigneeId, LocalDate dueDate) {
+        try {
+            return new Task(id, "Tarea " + id, "desc", status, Priority.MED,
+                    PROYECTO, assigneeId, dueDate);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
         }
     }
 
