@@ -1,7 +1,12 @@
 package com.taskflow.mapper;
 
+import com.taskflow.dto.ProjectSummaryResponse;
 import com.taskflow.dto.ProjectResponse;
 import com.taskflow.model.Project;
+import com.taskflow.model.TaskStatus;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * ProjectMapper — puente DTO &lt;-&gt; dominio del lado Project. Estático, a mano, sin MapStruct.
@@ -20,5 +25,15 @@ public final class ProjectMapper {
     public static ProjectResponse aResponse(Project p) {
         return new ProjectResponse(p.getId(), p.getName(), p.getDescription(),
                 p.getOwnerId(), p.getCreatedAt());
+    }
+
+    /** Conteos calculados -> DTO de salida del resumen del proyecto. */
+    public static ProjectSummaryResponse aResumen(Long projectId, String projectName, long totalTasks,
+                                                   Map<TaskStatus, Long> byStatus, long overdue) {
+        Map<String, Long> estados = new LinkedHashMap<>();
+        for (TaskStatus status : TaskStatus.values()) {
+            estados.put(status.name(), byStatus.get(status));
+        }
+        return new ProjectSummaryResponse(projectId, projectName, totalTasks, estados, overdue);
     }
 }
