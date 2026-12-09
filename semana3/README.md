@@ -18,7 +18,7 @@
 
 - **URL del PR (mergeado):** `https://github.com/Tavote29/taskflow-copilot-gustavo/pull/5`
 - **Commit del merge en `main`:** `17709fa (HEAD -> main, origin/main) Merge pull request #5 from Tavote29/feature/progress`
-- **Comentarios de Copilot code review:** `16`
+- **Comentarios de Copilot code review:** `0`
 
 ## 3. Cómo lo hice
 
@@ -44,7 +44,7 @@
 
 | # | Qué hizo mal el agente (archivo) | Quién lo detectó | Cómo quedó corregido |
 |---|---|---|---|
-| 1 | `<ejemplo: usó @MockBean en vez de @MockitoBean — ProgresoProyectosControllerTest.java>` | `<revisor / Copilot review / test / yo>` | `<prompt de corrección o cambio a mano, y commit>` |
+
 
 **Lo que el agente hizo bien a la primera** (una o dos líneas): `No tuve que corregir ningun archivo`
 
