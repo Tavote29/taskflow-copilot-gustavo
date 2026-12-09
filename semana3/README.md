@@ -1,14 +1,10 @@
 # Proyecto final · Semana 3 · GitHub Copilot
 
-> Plantilla del documento del proyecto final. Se copia a `semana3/README.md` de tu repo
-> `taskflow-copilot-gustavo` y se llena **con datos de tu repo**: cada sección dice de dónde
-> sale cada valor. Borra las líneas que empiezan con `>` cuando termines.
 
 **Alumno:** `Gustavo Angel Lopez Lopez` · **Usuario de GitHub:** `Tavote29`
 
 ## 1. Qué construí
 
-> Marca **una** fila con `x` y borra las otras dos.
 
 | | Feature | Especificación |
 |---|---|---|
@@ -22,8 +18,7 @@
 
 ## 3. Cómo lo hice
 
-> Una fila por paso. La columna «Evidencia» apunta a un archivo de esta carpeta o a un comando que
-> cualquiera puede repetir.
+
 
 | Paso | Qué hice | Evidencia |
 |---|---|---|
@@ -36,12 +31,6 @@
 
 ## 4. Qué hizo el agente y qué corregí yo
 
-> Una fila por cada cosa que **no** quedó como la pedía la spec o la checklist: la encontró el
-> revisor, Copilot code review, un test, `verificar.ps1` o tú leyendo el diff. Si el agente la
-> corrigió con un prompt tuyo, dilo; si la corregiste a mano, también. Los hallazgos **falsos**
-> (el revisor o Copilot pidieron algo que no hacía falta) también van: en «Qué hizo mal» escribe lo que
-> pidieron y en «Cómo quedó» cómo comprobaste que era falso.
-
 | # | Qué hizo mal el agente (archivo) | Quién lo detectó | Cómo quedó corregido |
 |---|---|---|---|
 
@@ -50,9 +39,6 @@
 
 ## 5. Comprobaciones REST
 
-> Pega completa la salida de
-> `pwsh -NoProfile -File .github/skills/verificar-taskflow/verificar.ps1` en la rama `main` después
-> del merge (la última línea es `RESULTADO:`).
 
 ```text
 Repositorio: C:\Users\gusta\taskflow-copilot-gustavo
@@ -78,9 +64,6 @@ RESULTADO: 12/12 OK
 
 ## 6. Créditos de la semana
 
-> **De dónde sale cada número.** El total del mes: `https://github.com/settings/billing`, en el
-> resumen por producto, el de Copilot (con **View details** ves el detalle). Los del proyecto final:
-> la línea `AI Credits` que imprime cada `copilot -p` al terminar.
 
 | Qué | AI credits |
 |---|---|
